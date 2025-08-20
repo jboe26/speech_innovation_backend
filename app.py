@@ -3,15 +3,18 @@ from dotenv import load_dotenv
 import os
 import smtplib
 from email.message import EmailMessage
+from flask_cors import CORS  # ✅ added
 
 # Initialize Flask app
 app = Flask(__name__)
+CORS(app)  # ✅ moved below app initialization
 
 # Load environment variables
 load_dotenv()
 EMAIL_ADDRESS = os.getenv('EMAIL_ADDRESS')
 EMAIL_PASSWORD = os.getenv('EMAIL_PASSWORD')
 TARGET_EMAIL = 'armel@speechinnovationnc.org'
+
 
 # Helper: Format the message
 def format_message(data):
